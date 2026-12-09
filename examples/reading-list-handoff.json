@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "task_handoff",
+  "id": "01967da1-6b60-4eaa-9d9d-3066b16e3bc0",
+  "workspace_id": "5aafbe07-f776-468b-896b-b2fdecb64540",
+  "task_id": "1f810508-d643-4e98-baf2-2c9f733ea6e5",
+  "created_at": "2026-12-09T12:00:00Z",
+  "payload": {
+    "project_id": "6a3ebf3e-1d26-4bcf-954b-50d5d601d4aa",
+    "task_revision": 1,
+    "title": "Show empty reading list",
+    "description": "The reading list CLI should display a helpful message when no books are saved.",
+    "requirements": ["Keep nonempty list output unchanged.", "Use the Python standard library."],
+    "acceptance_criteria": ["An empty list prints No books yet.", "Existing nonempty list tests still pass."],
+    "priority": "normal",
+    "assignee": "assistant-a",
+    "context": [
+      {
+        "entry_id": "cf6b7f7c-49d2-44a9-a3f8-36b775c1c300",
+        "revision": 1,
+        "title": "CLI conventions",
+        "body": "Use plain text messages and preserve existing list formatting."
+      }
+    ],
+    "previous_proposal_id": null,
+    "change_rationale": null
+  }
+}

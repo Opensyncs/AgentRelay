@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "review_request",
+  "id": "c919ae21-0e11-4d61-80b4-78e02e592c01",
+  "workspace_id": "5aafbe07-f776-468b-896b-b2fdecb64540",
+  "task_id": "1f810508-d643-4e98-baf2-2c9f733ea6e5",
+  "created_at": "2026-12-09T12:15:00Z",
+  "payload": {
+    "proposal_id": "d427bd99-59fe-4027-9328-195f63000e41",
+    "proposal_sha256": "aa8acff4fa0971a971e83e3aca5913d1f81d43fce02d19e9cf5989f20854ba7c",
+    "handoff": {
+      "schema_version": 1,
+      "kind": "task_handoff",
+      "id": "01967da1-6b60-4eaa-9d9d-3066b16e3bc0",
+      "workspace_id": "5aafbe07-f776-468b-896b-b2fdecb64540",
+      "task_id": "1f810508-d643-4e98-baf2-2c9f733ea6e5",
+      "created_at": "2026-12-09T12:00:00Z",
+      "payload": {
+        "project_id": "6a3ebf3e-1d26-4bcf-954b-50d5d601d4aa",
+        "task_revision": 1,
+        "title": "Show empty reading list",
+        "description": "The reading list CLI should display a helpful message when no books are saved.",
+        "requirements": ["Keep nonempty list output unchanged.", "Use the Python standard library."],
+        "acceptance_criteria": ["An empty list prints No books yet.", "Existing nonempty list tests still pass."],
+        "priority": "normal",
+        "assignee": "assistant-a",
+        "context": [
+          {
+            "entry_id": "cf6b7f7c-49d2-44a9-a3f8-36b775c1c300",
+            "revision": 1,
+            "title": "CLI conventions",
+            "body": "Use plain text messages and preserve existing list formatting."
+          }
+        ],
+        "previous_proposal_id": null,
+        "change_rationale": null
+      }
+    },
+    "proposal": {
+      "schema_version": 1,
+      "kind": "proposal",
+      "id": "d427bd99-59fe-4027-9328-195f63000e41",
+      "workspace_id": "5aafbe07-f776-468b-896b-b2fdecb64540",
+      "task_id": "1f810508-d643-4e98-baf2-2c9f733ea6e5",
+      "created_at": "2026-12-09T12:10:00Z",
+      "payload": {
+        "handoff_id": "01967da1-6b60-4eaa-9d9d-3066b16e3bc0",
+        "handoff_sha256": "fb87d38501449a302c37f3b48bb0274fb4720c3029b59d27e9c3eb5866b76624",
+        "author": "assistant-a",
+        "summary": "Add a friendly empty-list message.",
+        "proposed_changes": "In the list display function, check whether the list is empty. If so, print No books yet. and return. Leave the existing nonempty formatting unchanged. Add a focused test for the empty-list output.",
+        "checks_reported": [],
+        "open_questions": ["Which function currently renders the list? No source files were supplied."]
+      }
+    }
+  }
+}

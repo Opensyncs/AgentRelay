@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentRelay manual interchange v1",
+  "type": "object",
+  "required": ["schema_version", "kind", "id", "workspace_id", "task_id", "created_at", "payload"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"enum": ["task_handoff", "proposal", "review_request", "review"]},
+    "id": {"$ref": "#/$defs/uuid"},
+    "workspace_id": {"$ref": "#/$defs/uuid"},
+    "task_id": {"$ref": "#/$defs/uuid"},
+    "created_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "payload": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "task_handoff"}}},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/handoff"}}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "proposal"}}},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/proposal"}}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "review_request"}}},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/review_request"}}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "review"}}},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/review"}}}
+    }
+  ],
+  "$defs": {
+    "uuid": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"},
+    "text": {"type": "string", "maxLength": 262144, "pattern": "^[^\\u0000]*$"},
+    "nonempty": {"allOf": [{"$ref": "#/$defs/text"}, {"minLength": 1, "pattern": "\\S"}]},
+    "label": {"allOf": [{"$ref": "#/$defs/nonempty"}, {"maxLength": 128}]},
+    "strings": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/nonempty"}},
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entry_id", "revision", "title", "body"],
+      "properties": {
+        "entry_id": {"$ref": "#/$defs/uuid"},
+        "revision": {"type": "integer", "minimum": 1},
+        "title": {"$ref": "#/$defs/label"},
+        "body": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "task_revision", "title", "description", "requirements",
+        "acceptance_criteria", "priority", "assignee", "context", "previous_proposal_id",
+        "change_rationale"],
+      "properties": {
+        "project_id": {"$ref": "#/$defs/uuid"},
+        "task_revision": {"type": "integer", "minimum": 1},
+        "title": {"$ref": "#/$defs/label"},
+        "description": {"$ref": "#/$defs/text"},
+        "requirements": {"$ref": "#/$defs/strings"},
+        "acceptance_criteria": {"allOf": [{"$ref": "#/$defs/strings"}, {"minItems": 1}]},
+        "priority": {"enum": ["low", "normal", "high", "urgent"]},
+        "assignee": {"anyOf": [{"$ref": "#/$defs/label"}, {"type": "null"}]},
+        "context": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/memory"}},
+        "previous_proposal_id": {"anyOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
+        "change_rationale": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]}
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handoff_id", "handoff_sha256", "author", "summary", "proposed_changes",
+        "checks_reported", "open_questions"],
+      "properties": {
+        "handoff_id": {"$ref": "#/$defs/uuid"},
+        "handoff_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "author": {"$ref": "#/$defs/label"},
+        "summary": {"$ref": "#/$defs/nonempty"},
+        "proposed_changes": {"$ref": "#/$defs/nonempty"},
+        "checks_reported": {"$ref": "#/$defs/strings"},
+        "open_questions": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "review_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposal_id", "proposal_sha256", "handoff", "proposal"],
+      "properties": {
+        "proposal_id": {"$ref": "#/$defs/uuid"},
+        "proposal_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "handoff": {"$ref": "#", "properties": {"kind": {"const": "task_handoff"}}},
+        "proposal": {"$ref": "#", "properties": {"kind": {"const": "proposal"}}}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "description", "recommendation"],
+      "properties": {
+        "severity": {"enum": ["info", "low", "medium", "high", "critical"]},
+        "description": {"$ref": "#/$defs/nonempty"},
+        "recommendation": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterion_index", "status", "explanation"],
+      "properties": {
+        "criterion_index": {"type": "integer", "minimum": 1, "maximum": 256},
+        "status": {"enum": ["met", "not_met", "uncertain"]},
+        "explanation": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_id", "proposal_id", "proposal_sha256", "reviewer", "verdict",
+        "summary", "findings", "assessments", "checks_reported"],
+      "properties": {
+        "request_id": {"$ref": "#/$defs/uuid"},
+        "proposal_id": {"$ref": "#/$defs/uuid"},
+        "proposal_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reviewer": {"$ref": "#/$defs/label"},
+        "verdict": {"enum": ["approve", "changes_requested", "reject"]},
+        "summary": {"$ref": "#/$defs/nonempty"},
+        "findings": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/finding"}},
+        "assessments": {"type": "array", "minItems": 1, "maxItems": 256,
+          "items": {"$ref": "#/$defs/assessment"}},
+        "checks_reported": {"$ref": "#/$defs/strings"}
+      },
+      "if": {"properties": {"verdict": {"const": "approve"}}},
+      "then": {"properties": {
+        "findings": {"items": {"properties": {"severity": {"enum": ["info", "low", "medium"]}}}},
+        "assessments": {"items": {"properties": {"status": {"const": "met"}}}}
+      }}
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "proposal",
+  "id": "d427bd99-59fe-4027-9328-195f63000e41",
+  "workspace_id": "5aafbe07-f776-468b-896b-b2fdecb64540",
+  "task_id": "1f810508-d643-4e98-baf2-2c9f733ea6e5",
+  "created_at": "2026-12-09T12:10:00Z",
+  "payload": {
+    "handoff_id": "01967da1-6b60-4eaa-9d9d-3066b16e3bc0",
+    "handoff_sha256": "fb87d38501449a302c37f3b48bb0274fb4720c3029b59d27e9c3eb5866b76624",
+    "author": "assistant-a",
+    "summary": "Add a friendly empty-list message.",
+    "proposed_changes": "In the list display function, check whether the list is empty. If so, print No books yet. and return. Leave the existing nonempty formatting unchanged. Add a focused test for the empty-list output.",
+    "checks_reported": [],
+    "open_questions": ["Which function currently renders the list? No source files were supplied."]
+  }
+}

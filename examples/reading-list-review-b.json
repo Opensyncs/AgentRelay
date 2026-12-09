@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "review",
+  "id": "b1bceabc-0d9c-4469-8552-fb0aa376c2b9",
+  "workspace_id": "5aafbe07-f776-468b-896b-b2fdecb64540",
+  "task_id": "1f810508-d643-4e98-baf2-2c9f733ea6e5",
+  "created_at": "2026-12-09T12:25:00Z",
+  "payload": {
+    "request_id": "c919ae21-0e11-4d61-80b4-78e02e592c01",
+    "proposal_id": "d427bd99-59fe-4027-9328-195f63000e41",
+    "proposal_sha256": "aa8acff4fa0971a971e83e3aca5913d1f81d43fce02d19e9cf5989f20854ba7c",
+    "reviewer": "reviewer-b",
+    "verdict": "changes_requested",
+    "summary": "The empty-state approach looks reasonable, but the regression coverage is not specified.",
+    "findings": [
+      {
+        "severity": "medium",
+        "description": "Only an empty-list test is proposed; the existing nonempty output is not covered explicitly.",
+        "recommendation": "Include a nonempty-list regression test and identify the rendering function."
+      }
+    ],
+    "assessments": [
+      {"criterion_index": 1, "status": "met", "explanation": "The exact output is described."},
+      {"criterion_index": 2, "status": "uncertain", "explanation": "The implementation and existing regression tests were not supplied."}
+    ],
+    "checks_reported": []
+  }
+}

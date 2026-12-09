@@ -1,0 +1,14 @@
+include LICENSE README.md CHANGELOG.md SECURITY.md CONTRIBUTING.md
+# Public-facing guides only. Local review reports and raw environment
+# transcripts are retained in Git for internal review, not distributed.
+include docs/ARCHITECTURE.md docs/ARTIFACTS.md docs/BACKUPS.md
+include docs/CLI_USABILITY.md docs/DEPENDENCIES.md docs/FILE_STREAMS.md
+include docs/HANDOFFS.md docs/QUICKSTART.md docs/REVIEWS.md docs/GUI_EVALUATION.md
+include docs/HOMENODE_CASE_STUDY.md docs/PUBLICATION.md
+recursive-include schemas *.json
+recursive-include examples *.json *.py
+recursive-include tests *.py
+recursive-include scripts *.py
+recursive-include .github *.md *.yml
+global-exclude *.py[cod] *.sqlite3 *.sqlite3-wal *.sqlite3-shm *.sqlite3-journal
+prune docs/evidence
