@@ -6,13 +6,13 @@ AgentRelay is a lightweight, offline-first coordination tool for developers work
 
 ## Project status
 
-**0.2.0rc1 — feature-frozen release candidate.** The full manual coordination workflow is implemented, including dependency gates and portable review bundles. External CI, independent release review, new-user testing and publication remain pending. See the [release procedure](docs/PUBLICATION.md) and [changelog](CHANGELOG.md).
+**0.2.0b1 — feature-frozen public beta candidate.** The manual coordination workflow is implemented, including dependency gates and portable review bundles. The preceding rc1 source passed independent technical review and eight external CI jobs. Beta-specific verification and publication approval are required; independent first-time user testing is deferred until external users are available. See [beta status and feedback](docs/BETA.md), the [release procedure](docs/PUBLICATION.md) and [changelog](CHANGELOG.md).
 
 **Start here:** [Your first handoff in five minutes](docs/QUICKSTART.md).
 
 ## Installation
 
-Python 3.11–3.14 are the supported-version targets. Local testing covers Windows and Ubuntu WSL 2; native Linux and the complete external CI matrix remain pending.
+Python 3.11–3.14 are supported targets. The preceding rc1 checkpoint passed the Windows and Ubuntu hosted matrix; the beta requires its own matrix.
 
 The provisional distribution name is `agentrelay-coordinator`. The command and Python import remain `agentrelay`. **Do not install `agentrelay` or `agentrelay-cli` from PyPI:** those names belong to unrelated projects. This project has not been published.
 
@@ -46,14 +46,14 @@ export PYTHONPATH="$(pwd)/src"
 python3 -m agentrelay --help
 ```
 
-If you have the verified local release-candidate wheel, install it without package index access:
+If you have the verified local beta wheel, install it without package index access:
 
 ```text
-python -m pip install --no-index --no-deps PATH_TO_AGENTRELAY_COORDINATOR_RC1_WHEEL
+python -m pip install --no-index --no-deps PATH_TO_AGENTRELAY_COORDINATOR_BETA_WHEEL
 agentrelay --version
 ```
 
-Use the version-specific release-candidate directory and compare the wheel
+Use the version-specific beta directory and compare the wheel
 against its SHA-256 checksum. Older v0.1.0 artifacts do not include v0.2
 features. Installing a source distribution requires build tooling;
 the runtime and wheel installation require no network or additional packages.

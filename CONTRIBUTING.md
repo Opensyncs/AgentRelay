@@ -5,7 +5,7 @@ AgentRelay aims to be useful with any coding assistant, including local models a
 ## Current development stage
 
 Review the [architecture](docs/ARCHITECTURE.md) before proposing changes. The
-current scope is the feature-frozen 0.2.0rc1 release candidate (milestone 2.6).
+current scope is the feature-frozen 0.2.0b1 beta (milestone 2.6).
 Keep fixes focused and wait for maintainer approval before adding features.
 
 ## Development conventions

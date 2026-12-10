@@ -259,7 +259,7 @@ class CLITests(unittest.TestCase):
         self.assertEqual(json.loads(self.run_cli("dashboard", "--format", "json").stdout), data)
 
     def test_version_and_narrow_terminal_output(self):
-        self.assertEqual("agentrelay 0.2.0rc1", self.run_cli("--version").stdout.strip())
+        self.assertEqual("agentrelay 0.2.0b1", self.run_cli("--version").stdout.strip())
         self.run_cli("init", "--name", "Reading café")
         env = os.environ.copy()
         env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")

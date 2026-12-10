@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-AgentRelay is preparing its initial 0.2.0 release using candidate 0.2.0rc1.
+AgentRelay is preparing its initial public beta, 0.2.0b1.
 After publication, security fixes will initially target the latest 0.2.x
 version. Earlier development checkpoints are not supported releases.
 

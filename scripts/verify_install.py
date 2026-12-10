@@ -12,7 +12,7 @@ from uuid import uuid4
 
 def verify():
     distribution = metadata.distribution("agentrelay-coordinator")
-    assert distribution.version == "0.2.0rc1", distribution.version
+    assert distribution.version == "0.2.0b1", distribution.version
     assert not distribution.requires, distribution.requires
     executable = Path(sys.executable).with_name("agentrelay.exe" if os.name == "nt" else "agentrelay")
     env = os.environ.copy()

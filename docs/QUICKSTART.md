@@ -4,7 +4,7 @@
 
 ## 1. Open a new workspace
 
-Install AgentRelay using the [README](../README.md), or configure its offline source mode. Check `agentrelay --version` (expected: `agentrelay 0.2.0rc1`). The local release candidate's distribution is provisionally named `agentrelay-coordinator`; do not install unrelated packages with similar PyPI names. Run these examples in a new, existing project directory, separate from any other AgentRelay workspace.
+Install AgentRelay using the [README](../README.md), or configure its offline source mode. Check `agentrelay --version` (expected: `agentrelay 0.2.0b1`). The beta distribution is named `agentrelay-coordinator`; do not install unrelated packages with similar PyPI names. Run these examples in a new, existing project directory, separate from any other AgentRelay workspace.
 
 ```text
 agentrelay init --name "Reading list"

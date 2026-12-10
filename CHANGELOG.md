@@ -2,6 +2,14 @@
 
 All notable changes to AgentRelay will be documented here. Versions follow semantic versioning; the project is initially an alpha release.
 
+## 0.2.0b1 — Public beta candidate
+
+- Version and package maturity metadata updated for the beta; no new runtime
+  features. Retains the rc1 Windows installation diagnostic correction.
+- Independent first-time user testing is deferred until external users
+  are available. Feedback is invited; usability targets are unverified.
+- Publication requires successful beta-specific verification and explicit approval.
+
 ## 0.2.0rc1 — Unpublished release candidate
 
 The v0.2 features are frozen for release verification. External CI,

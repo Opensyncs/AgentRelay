@@ -5,6 +5,7 @@ include docs/ARCHITECTURE.md docs/ARTIFACTS.md docs/BACKUPS.md
 include docs/CLI_USABILITY.md docs/DEPENDENCIES.md docs/FILE_STREAMS.md
 include docs/HANDOFFS.md docs/QUICKSTART.md docs/REVIEWS.md docs/GUI_EVALUATION.md
 include docs/HOMENODE_CASE_STUDY.md docs/PUBLICATION.md
+include docs/BETA.md
 recursive-include schemas *.json
 recursive-include examples *.json *.py
 recursive-include tests *.py
