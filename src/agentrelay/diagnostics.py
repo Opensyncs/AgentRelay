@@ -16,7 +16,25 @@ DISTRIBUTION = "agentrelay-coordinator"
 def _same_path(left, right):
     if not left or not right:
         return False
-    return os.path.normcase(os.path.abspath(left)) == os.path.normcase(os.path.abspath(right))
+    if os.path.normcase(os.path.abspath(left)) == os.path.normcase(os.path.abspath(right)):
+        return True
+    # A registered path may use a Windows short name while the imported
+    # module uses its resolved long name. Compare existing file identities,
+    # not their spelling, without treating inaccessible paths as a match.
+    try:
+        return os.path.samefile(left, right)
+    except (OSError, ValueError):
+        return False
+
+
+def _same_interpreter_path(left, right):
+    # Different virtual environments may link to the same Python binary.
+    # Match the interpreter's location, allowing aliases of its directory,
+    # rather than equating different environment entry points.
+    left_dir, left_name = os.path.split(os.path.abspath(left))
+    right_dir, right_name = os.path.split(os.path.abspath(right))
+    return (os.path.normcase(left_name) == os.path.normcase(right_name)
+            and _same_path(left_dir, right_dir))
 
 
 def _which(command):
@@ -50,7 +68,7 @@ def diagnose():
     python_on_path = _which("python")
     python3_on_path = _which("python3")
     selected_python = python_on_path or python3_on_path
-    python_mismatch = bool(selected_python and not _same_path(selected_python, sys.executable))
+    python_mismatch = bool(selected_python and not _same_interpreter_path(selected_python, sys.executable))
     expected_paths = sorted(set([str(expected), *registered]))
     known = any(_same_path(found, path) for path in expected_paths)
     registered_match = any(_same_path(found, path) for path in registered)

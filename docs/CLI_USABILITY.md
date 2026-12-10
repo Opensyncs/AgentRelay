@@ -20,9 +20,12 @@ expected/registered entry-point locations. `console.status` is one of:
 These statuses describe observable paths and metadata. They do not authenticate
 the executable, inspect its embedded interpreter, evaluate shell aliases or
 guarantee that invoking the command will work. Windows lookup can include the
-current directory depending on Python and OS behavior. The Python mismatch flag
-compares the `python` path (or `python3` fallback) to the running interpreter's
-path, not the identity of the underlying binary. Doctor returns exit 0 on a
+current directory depending on Python and OS behavior. Path comparisons use
+normalized spellings and, when they differ, existing filesystem identity so
+aliases such as Windows short names can match the same file. The Python
+mismatch flag compares the interpreter name and containing directory, so
+separate virtual environments linking to the same binary still differ.
+It does not authenticate the underlying binary. Doctor returns exit 0 on a
 successful diagnostic even if discovery reports a problem. It does not launch a
 discovered program, write workspace records, install anything, change PATH or
 contact a service.
